@@ -1,0 +1,12 @@
+{
+  "name": "Meter Reading Tracker",
+  "short_name": "Meter Tracker",
+  "description": "Stay under the 200-unit protected limit. Daily allowance from your meter reading.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F6F3",
+  "theme_color": "#14191F",
+  "icons": [
+    {"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

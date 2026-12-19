@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14191F">
+  <title>{{ title }}</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <h1 id="t-title" data-i18n="app.title"></h1>
+      <div class="top-actions">
+        <label class="visually-hidden" for="lang">Language</label>
+        <select id="lang" aria-label="Language"></select>
+        <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.9 7.9 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4L10.7 6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.9 7.9 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.3 2.7h4l.3-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12.9 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" role="status" hidden></div>
+
+    <main>
+      <section id="hero" class="hero" aria-live="polite">
+        <div id="meter" class="meter" aria-hidden="true"></div>
+        <p id="hero-cap" class="hero-cap"></p>
+        <p id="hero-hint" class="hero-hint"></p>
+        <div id="status-pill" class="pill" hidden></div>
+      </section>
+
+      <section class="progress-wrap" id="progress-wrap" hidden>
+        <p id="used-of" class="used-of"></p>
+        <div class="bar" role="progressbar" id="bar" aria-valuemin="0" aria-valuemax="100">
+          <div class="bar-fill" id="bar-fill"></div>
+          <div class="bar-mark" id="bar-mark" hidden></div>
+        </div>
+        <p id="days-left" class="days-left"></p>
+        <p id="forecast-line" class="forecast-line"></p>
+      </section>
+
+      <section class="entry" aria-labelledby="entry-h">
+        <h2 id="entry-h" class="visually-hidden" data-i18n="entry.reading"></h2>
+        <div class="field">
+          <label for="in-reading" data-i18n="entry.reading"></label>
+          <input id="in-reading" type="number" inputmode="decimal" min="0" step="any" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="in-date" data-i18n="entry.date"></label>
+          <input id="in-date" type="date">
+        </div>
+        <button id="btn-add" class="primary" type="button" data-i18n="entry.add"></button>
+        <p id="entry-msg" class="msg" role="alert" hidden></p>
+      </section>
+
+      <section id="empty" class="empty" hidden>
+        <h2 data-i18n="main.empty_title"></h2>
+        <p data-i18n="main.empty_hint"></p>
+      </section>
+
+      <section class="history" id="history-sec">
+        <h2 data-i18n="history.title"></h2>
+        <ul id="history" class="history-list"></ul>
+      </section>
+
+      <button id="btn-share" class="secondary" type="button" data-i18n="share.button"></button>
+    </main>
+
+    <footer class="foot"><p data-i18n="disclaimer"></p></footer>
+  </div>
+
+  <!-- settings -->
+  <dialog id="dlg-settings">
+    <form method="dialog" id="form-settings" class="dlg">
+      <h2 data-i18n="settings.title"></h2>
+      <div class="field"><label for="s-limit" data-i18n="settings.limit"></label>
+        <input id="s-limit" type="number" inputmode="decimal" min="1" step="any"></div>
+      <div class="field"><label for="s-start" data-i18n="settings.cycle_start"></label>
+        <input id="s-start" type="date"></div>
+      <div class="field"><label for="s-start-reading" data-i18n="settings.start_reading"></label>
+        <input id="s-start-reading" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div class="field"><label for="s-length" data-i18n="settings.cycle_length"></label>
+        <input id="s-length" type="number" inputmode="numeric" min="1" max="366" step="1"></div>
+      <div class="field"><label for="s-window" data-i18n="settings.rate_window"></label>
+        <input id="s-window" type="number" inputmode="numeric" min="1" max="31" step="1"></div>
+      <div class="field"><label for="s-penalty" data-i18n="settings.penalty"></label>
+        <input id="s-penalty" type="number" inputmode="numeric" min="0" max="24" step="1"></div>
+      <p class="note" data-i18n="settings.note"></p>
+      <p id="settings-msg" class="msg" role="alert" hidden></p>
+      <div class="dlg-actions">
+        <button type="button" id="btn-settings-save" class="primary" data-i18n="settings.save"></button>
+        <button type="button" id="btn-settings-close" class="secondary" data-i18n="settings.close"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- confirm -->
+  <dialog id="dlg-confirm">
+    <form method="dialog" class="dlg">
+      <p id="confirm-text" class="confirm-text"></p>
+      <div class="dlg-actions">
+        <button type="button" id="confirm-yes" class="primary" data-i18n="confirm.yes"></button>
+        <button type="button" id="confirm-no" class="secondary" data-i18n="confirm.no"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- share -->
+  <dialog id="dlg-share">
+    <form method="dialog" class="dlg">
+      <img id="card-img" alt="" class="card-img">
+      <div class="dlg-actions">
+        <button type="button" id="share-native" class="primary" data-i18n="share.button"></button>
+        <button type="button" id="share-download" class="secondary" data-i18n="share.download"></button>
+        <a id="share-wa" class="secondary btn-link" target="_blank" rel="noopener" data-i18n="share.whatsapp"></a>
+        <button type="button" id="share-close" class="secondary" data-i18n="settings.close"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
