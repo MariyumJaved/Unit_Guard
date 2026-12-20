@@ -9,15 +9,16 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 from typing import Literal, Optional
-
-from fastapi import FastAPI, Request
+from dotenv import load_dotenv
+load_dotenv()
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
-
+from fastapi import FastAPI, File, Request, UploadFile
+import meter_ocr 
 import card
 import i18n
 import logic
@@ -93,6 +94,14 @@ def _args(s: Settings):
     return dict(limit=s.limit, cycle_start=s.cycle_start, cycle_length=s.cycle_length,
                 start_reading=s.start_reading, rate_window_days=s.rate_window_days)
 
+@app.post("/api/read-meter")
+def read_meter(file: UploadFile = File(...)):
+    """Photo in, suggested reading out. The image is processed in memory and
+    discarded; nothing is stored. The browser must still let the user confirm."""
+    raw = file.file.read(meter_ocr.MAX_BYTES + 1)
+    if len(raw) > meter_ocr.MAX_BYTES:
+        return JSONResponse({"error": "INVALID_INPUT"}, status_code=413)
+    return meter_ocr.read_meter(raw)
 
 @app.post("/api/forecast")
 def forecast(req: ForecastRequest):

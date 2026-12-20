@@ -44,6 +44,8 @@
 
       <section class="entry" aria-labelledby="entry-h">
         <h2 id="entry-h" class="visually-hidden" data-i18n="entry.reading"></h2>
+          <input type="file" id="meter-photo" accept="image/*" capture="environment" hidden>
+          <button id="btn-scan" class="secondary" type="button" data-i18n="scan.button"></button>
         <div class="field">
           <label for="in-reading" data-i18n="entry.reading"></label>
           <input id="in-reading" type="number" inputmode="decimal" min="0" step="any" autocomplete="off">

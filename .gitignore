@@ -2,5 +2,3 @@ __pycache__/
 .pytest_cache/
 .venv/
 *.pyc
-config.bat
-node_modules

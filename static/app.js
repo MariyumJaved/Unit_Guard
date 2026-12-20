@@ -322,6 +322,34 @@
     await refresh();
   }
 
+  async function scanMeter(file) {
+    if (!file) return;
+    const btn = $("btn-scan");
+    msg("entry-msg", "");
+    btn.disabled = true;
+    btn.textContent = t("scan.checking");
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const r = await fetch("/api/read-meter", { method: "POST", body: fd });
+      if (!r.ok) throw new Error("SERVER");
+      const res = await r.json();
+      if (res.reading !== null && res.reading !== undefined) {
+        $("in-reading").value = res.reading;     // prefill only; user still taps Add
+        $("in-reading").focus();
+        msg("entry-msg", res.code === "LOW_CONFIDENCE" ? t("scan.low_confidence") : t("scan.check_digits"));
+      } else {
+        msg("entry-msg", t("err." + (res.code || "SERVER")));
+      }
+    } catch (_) {
+      msg("entry-msg", t("err.SERVER"));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = t("scan.button");
+      $("meter-photo").value = "";               // lets the same photo be picked again
+    }
+  }
+
   async function deleteReading(date) {
     if (!(await confirmDialog(t("history.confirm_delete")))) return;
     state.readings = state.readings.filter((r) => r.date !== date);
@@ -395,6 +423,8 @@
     $("btn-settings-save").addEventListener("click", saveSettings);
     $("btn-settings-close").addEventListener("click", () => $("dlg-settings").close());
     $("btn-add").addEventListener("click", () => submitReading($("in-date").value, $("in-reading").value));
+    $("btn-scan").addEventListener("click", () => $("meter-photo").click());
+    $("meter-photo").addEventListener("change", (e) => scanMeter(e.target.files[0]));
     $("in-reading").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("btn-add").click(); } });
     $("btn-share").addEventListener("click", openShare);
     $("share-native").addEventListener("click", nativeShare);
