@@ -322,6 +322,16 @@
     await refresh();
   }
 
+  async function shrink(file, max = 1600) {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * scale);
+    c.height = Math.round(bmp.height * scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise((res) => c.toBlob(res, "image/jpeg", 0.85));
+  }
+  
   async function scanMeter(file) {
     if (!file) return;
     const btn = $("btn-scan");
