@@ -23,8 +23,6 @@ import card
 import i18n
 import logic
 
-import utils.transport
-import utils.session
 BASE = Path(__file__).parent
 app = FastAPI(title="Meter Reading Tracker", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
