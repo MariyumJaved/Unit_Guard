@@ -331,7 +331,7 @@
     c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
     return new Promise((res) => c.toBlob(res, "image/jpeg", 0.85));
   }
-  
+
   async function scanMeter(file) {
     if (!file) return;
     const btn = $("btn-scan");
@@ -340,7 +340,7 @@
     btn.textContent = t("scan.checking");
     try {
       const fd = new FormData();
-      fd.append("file", file);
+      fd.append("file", await shrink(file), "meter.jpg");
       const r = await fetch("/api/read-meter", { method: "POST", body: fd });
       if (!r.ok) throw new Error("SERVER");
       const res = await r.json();
